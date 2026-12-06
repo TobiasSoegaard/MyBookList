@@ -17,3 +17,7 @@ Route::get('/books/create', [BookController::class, 'create'])
 // Process the submitted form
 Route::post('/books', [BookController::class, 'store'])
     ->name('books.store');
+
+    //delete book
+Route::delete('/books/{id}', [BookController::class, 'destroy'])
+    ->name('books.destroy');

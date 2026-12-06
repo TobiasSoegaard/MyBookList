@@ -56,6 +56,14 @@ class BookController extends Controller
         Book::create($validatedData);
 
         return redirect('/');
-
     }
+
+        //delete book function
+        public function destroy($id)
+        {
+            $book = Book::findOrFail($id);
+            $book->delete();
+
+            return redirect('/')->with('success', 'Book deleted successfully.');
+        }
 }

@@ -1,6 +1,5 @@
 console.log("JavaScript is working!");
 
-const removeButtons = document.querySelectorAll(".remove-button");
 const addBookButton = document.querySelector("#add-book");
 const bookList = document.querySelector(".book-list");
 const bookform = document.querySelector("#book-form");
@@ -18,15 +17,6 @@ const validStatuses = [
     "onhold"
 ];
 
-//remove buttons
-if(removeButtons){
-    removeButtons.forEach(function(button) {
-        button.addEventListener("click", function() {
-            const book = button.parentElement;
-            book.remove();
-        });
-    });
-}
 
 //load more button
 if(addBookButton){

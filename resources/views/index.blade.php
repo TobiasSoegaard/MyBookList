@@ -39,7 +39,11 @@
                         <span class="book-title">{{ $book->title }}</span>
                     </a>
 
-                    <button class="remove-button">Remove</button>
+                    <form action="{{ route('books.destroy', $book->id) }}" method="POST" class="delete-form">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="remove-button">Delete</button>
+                    </form>
                 </div>
             @endforeach
         
