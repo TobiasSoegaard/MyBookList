@@ -31,9 +31,12 @@
             <p>Author: {{ $book->author }}</p>
 
             @if ($book->cover)
-                <img src="{{ asset($book->cover) }}"
-                     alt="{{ $book->title }}"
-                     width="200">
+                <img
+                    src="{{ str_starts_with($book->cover, 'images/')
+                    ? asset($book->cover)
+                    : asset('storage/' . $book->cover) }}"
+                    alt="{{ $book->title }}"
+                >
             @endif
 
             <p>Genre: {{ $book->genre ?? 'Not specified' }}</p>

@@ -97,3 +97,11 @@ footer {
     color: #999;
     text-align: center;
 }
+
+.book-cover-small {
+    width: 40px;
+    height: 55px;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 10px;
+}

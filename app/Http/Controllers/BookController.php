@@ -40,7 +40,7 @@ class BookController extends Controller
             'author' => 'required|string|max:255',
             'genre' => 'nullable|string|max:255',
             'description' => 'nullable|string',
-            'cover' => 'nullable|string|max:255',
+            'cover' => 'nullable|image|max:2048', // Max size 2MB
             'status' => 'nullable|string|max:255',
             'score' => 'nullable|numeric|min:0|max:10',
             'review' => 'nullable|string',
@@ -48,8 +48,7 @@ class BookController extends Controller
 
         // Handle the cover image upload if provided
         if ($request->hasFile('cover')) {
-            $coverPath = $request->file('cover')->store('covers', 'public');
-            $validatedData['cover'] = $coverPath;
+            $validatedData['cover'] = $request->file('cover')->store('covers', 'public');
         }
 
         // Create a new book record in the database

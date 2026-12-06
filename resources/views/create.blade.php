@@ -27,7 +27,7 @@
     <main>
         <h2>Add a book</h2>
 
-        <form id="book-form" action="{{ route('books.store') }}" method="POST">
+        <form id="book-form" action="{{ route('books.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div>
                 <label for="title">Title</label>
@@ -38,7 +38,12 @@
                 <label for="author">Author</label>
                 <input type="text" id="author" name="author" placeholder="insert author" required>
             </div>
-    
+
+            <div>
+                <label for="cover">Cover</label>
+                <input type="file" id="cover" name="cover" accept="image/*">
+            </div>
+
             <div>
                 <label for="status">Status</label>
                 <select id="status" name="status">
