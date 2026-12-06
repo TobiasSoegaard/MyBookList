@@ -17,7 +17,7 @@
 
             <nav>
                 <a href="/">My Books</a>
-                <a href="/create">Add Book</a>
+                <a href="/books/create">Add Book</a>
                 <a href="/read">View Book</a>
                 <a href="/update">Edit Book</a>
             </nav>
@@ -27,15 +27,16 @@
     <main>
         <h2>Add a book</h2>
 
-        <form id="book-form">
+        <form id="book-form" action="{{ route('books.store') }}" method="POST">
+            @csrf
             <div>
                 <label for="title">Title</label>
-                <input type="text" id="title" name="title" placeholder="insert title">
+                <input type="text" id="title" name="title" placeholder="insert title" required>
             </div>
     
             <div>
                 <label for="author">Author</label>
-                <input type="text" id="author" name="author" placeholder="insert author">
+                <input type="text" id="author" name="author" placeholder="insert author" required>
             </div>
     
             <div>
@@ -74,7 +75,7 @@
     
             <div class="buttons">
                 <input type="reset" value="Reset">
-                <input type="submit" value="Create book">
+                <button type="submit">Add book</button>
             </div>
 
         </form>
