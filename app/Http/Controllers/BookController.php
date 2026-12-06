@@ -1,12 +1,16 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Book;
+
 
 class BookController extends Controller
 {
     public function index()
     {
-        return view('index');
+        $books = Book::all();
+        
+        return view('index', compact('books'));
     }
 
     public function create()
@@ -14,9 +18,11 @@ class BookController extends Controller
         return view('create');
     }
 
-    public function read()
+    public function read($id)
     {
-        return view('read');
+        $book = Book::findOrFail($id);
+        
+        return view('read', compact('book'));
     }
 
     public function update()

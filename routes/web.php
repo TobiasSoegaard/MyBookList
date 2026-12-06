@@ -7,6 +7,7 @@ Route::get('/', [BookController::class, 'index']);
 
 Route::get('/create', [BookController::class, 'create']);
 
-Route::get('/read', [BookController::class, 'read']);
+Route::get('/read/{id}', [BookController::class, 'read'])
+    ->name('books.show');
 
 Route::get('/update', [BookController::class, 'update']);

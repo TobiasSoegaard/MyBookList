@@ -26,15 +26,25 @@
 
     <main>
         <article>
-            <h2>The Courage To Be Disliked</h2>
-            <p>Author: Ichiro Kishimi, Fumitake Koga</p>
-            <p>Status: Completed</p>
-            <p>Score: 10/10</p>
-            
+           <h2>{{ $book->title }}</h2>
+
+            <p>Author: {{ $book->author }}</p>
+
+            @if ($book->cover)
+                <img src="{{ asset($book->cover) }}"
+                     alt="{{ $book->title }}"
+                     width="200">
+            @endif
+
+            <p>Genre: {{ $book->genre ?? 'Not specified' }}</p>
+            <p>Description: {{ $book->description ?? 'No description available.' }}</p>
+            <p>Status: {{ $book->status ?? 'Not specified' }}</p>
+            <p>Score: {{ $book->score !== null ? $book->score . '/10' : 'Not rated' }}</p>
+
+
+
             <h3>Review</h3>
-            <p>
-                epcic book
-            </p>
+            <p>{{ $book->review ?? 'No review yet.' }}</p>
 
             <a href="/update">Edit Book</a>
         </article>
