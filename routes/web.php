@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [BookController::class, 'index']);
@@ -21,3 +22,11 @@ Route::post('/books', [BookController::class, 'store'])
     //delete book
 Route::delete('/books/{id}', [BookController::class, 'destroy'])
     ->name('books.destroy');
+
+    //User Registration form
+Route::get('/register', [RegisterController::class, 'ShowRegistrationForm'])
+    ->name('register');
+
+    // Process the registration form submission
+Route::post('/register', [RegisterController::class, 'Register'])
+    ->name('register.submit');

@@ -17,8 +17,8 @@
             <nav>
                 <a href="/">My Books</a>
                 <a href="/books/create">Add Book</a>
-                <a href="/read">View Book</a>
                 <a href="/update">Edit Book</a>
+                <a href="{{ route('register') }}">Create Account</a>
             </nav>  
         </div>
     </header>
