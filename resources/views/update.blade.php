@@ -19,7 +19,18 @@
                 <a href="/">My Books</a>
                 <a href="/books/create">Add Book</a>
                 <a href="/update">Edit Book</a>
-                <a href="{{ route('register') }}">Create Account</a>
+                
+                @guest
+                    <a href="{{ route('login') }}">Login</a>
+                    <a href="{{ route('register') }}">Create Account</a>
+                @endguest
+
+                @auth
+                    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                        @csrf
+                        <button type="submit" class="logout-button">Logout</button>
+                    </form>
+                @endauth
             </nav>
         </div>
     </header>
