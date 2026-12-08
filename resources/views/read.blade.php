@@ -28,6 +28,7 @@
                 @auth
                     <form action="{{ route('logout') }}" method="POST" class="logout-form">
                         @csrf
+                        <span class="username">Hello, {{ Auth::user()->name }}</span>
                         <button type="submit" class="logout-button">Logout</button>
                     </form>
                 @endauth

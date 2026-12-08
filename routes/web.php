@@ -5,20 +5,13 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
+//public routes
 Route::get('/', [BookController::class, 'index']);
 
 Route::get('/read/{id}', [BookController::class, 'read'])
     ->name('books.show');
 
 Route::get('/update', [BookController::class, 'update']);
-
-// Display the creation form
-Route::get('/books/create', [BookController::class, 'create'])
-    ->name('books.create');
-
-// Process the submitted form
-Route::post('/books', [BookController::class, 'store'])
-    ->name('books.store');
 
     //delete book
 Route::delete('/books/{id}', [BookController::class, 'destroy'])
@@ -31,15 +24,27 @@ Route::get('/register', [RegisterController::class, 'ShowRegistrationForm'])
     // Process the registration form submission
 Route::post('/register', [RegisterController::class, 'Register'])
     ->name('register.submit');
-
+    
     //login
-Route::get('/login', [LoginController::class, 'showLoginForm'])
+    Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->middleware('guest')
     ->name('login');
 
 Route::post('/login', [LoginController::class, 'login'])
+    ->middleware('guest')
     ->name('login.submit');
+
+
+//Authenticated routes
 
     //logout
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/books/create', [BookController::class, 'create'])
+            ->name('books.create');
+        Route::post('/books', [BookController::class, 'store'])
+            ->name('books.store');
+    });
