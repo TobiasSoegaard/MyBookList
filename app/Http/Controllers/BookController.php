@@ -9,9 +9,7 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::all();
-        
-        return view('index', compact('books'));
+        return view('index');
     }
 
     public function create()
@@ -64,5 +62,11 @@ class BookController extends Controller
             $book->delete();
 
             return redirect('/')->with('success', 'Book deleted successfully.');
+        }
+
+        public function list()
+        {
+            $books = Book::all();
+            return view('list', compact('books'));
         }
 }

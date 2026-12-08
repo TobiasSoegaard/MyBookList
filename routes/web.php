@@ -34,6 +34,8 @@ Route::post('/login', [LoginController::class, 'login'])
     ->middleware('guest')
     ->name('login.submit');
 
+    Route::get('/books/list', [BookController::class, 'list']);
+
 
 //Authenticated routes
 

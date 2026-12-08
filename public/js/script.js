@@ -1,7 +1,7 @@
 console.log("JavaScript is working!");
 
 const addBookButton = document.querySelector("#add-book");
-const bookList = document.querySelector(".book-list");
+const bookList = document.querySelector("#book-list");
 const bookform = document.querySelector("#book-form");
 const title = document.querySelector("#title");
 const author = document.querySelector("#author");
@@ -80,3 +80,21 @@ if(bookform){
         }
     });
 }
+
+    //load books button
+    document.getElementById('reload-books').addEventListener('click', loadbooks);
+    
+    function loadbooks() {
+        fetch('/books/list')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('book-list').innerHTML = html;
+            })
+            .catch(error => {
+                console.error('Error loading books:', error);
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadbooks();
+    });
