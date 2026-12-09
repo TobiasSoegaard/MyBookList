@@ -69,4 +69,10 @@ class BookController extends Controller
             $books = Book::all();
             return view('list', compact('books'));
         }
+
+        public function getBooks()
+        {
+            $books = Book::all();
+            return response()->json($books);
+        }
 }

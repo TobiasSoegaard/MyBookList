@@ -36,11 +36,13 @@ Route::post('/login', [LoginController::class, 'login'])
 
     Route::get('/books/list', [BookController::class, 'list']);
 
+    Route::get('/books/data', [BookController::class, 'getBooks']);
+
 
 //Authenticated routes
 
     //logout
-Route::post('/logout', [LoginController::class, 'logout'])
+    Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 

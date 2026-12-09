@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>MyBookList</title>
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 
